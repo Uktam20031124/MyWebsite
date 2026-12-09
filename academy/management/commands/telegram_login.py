@@ -1,10 +1,27 @@
 import asyncio
 import json
 
+from asgiref.sync import sync_to_async
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
+from django.utils import timezone
 
 from academy import telegram_sender as tg
+
+
+def _mark_linked(me) -> None:
+    """Sahifadagi "sessiya bekor qilingan" ogohlantirishini olib tashlaydi (veb orqali ulash bilan bir xil)."""
+    from academy.models import SenderLink
+
+    name = " ".join(filter(None, [getattr(me, "first_name", ""), getattr(me, "last_name", "")]))
+    SenderLink.get()
+    SenderLink.objects.filter(pk=1).update(
+        telegram_id=me.id,
+        telegram_name=name[:120],
+        telegram_username=(getattr(me, "username", "") or "")[:64],
+        linked_at=timezone.now(),
+        revoked_at=None,
+    )
 
 
 class Command(BaseCommand):
@@ -206,6 +223,7 @@ class Command(BaseCommand):
                 "Sessiya saqlanmadi."
             )
         tg.save_session(client.session.save())
+        await sync_to_async(_mark_linked)(me)
         self.stdout.write(f"Sessiya: {tg.session_path()} (maxfiy — hech kimga bermang).")
         return me
 

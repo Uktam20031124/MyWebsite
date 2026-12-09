@@ -82,8 +82,23 @@ class SenderTests(SimpleTestCase):
         self.assertEqual(client.sent, [])
 
     def test_expired_session(self):
-        with self.assertRaisesMessage(tg.TelegramError, "eskirgan"):
-            self.send([item(1, username="ali")], FakeClient(authorized=False))
+        with mock.patch.object(tg, "notify_revoked") as notify:
+            with self.assertRaisesMessage(tg.SessionRevoked, "bekor qilingan"):
+                self.send([item(1, username="ali")], FakeClient(authorized=False))
+        notify.assert_called_once()
+
+    def test_session_revoked_mid_send(self):
+        class AuthKeyUnregisteredError(Exception):  # Telethon xatosi nomi bo'yicha aniqlanadi
+            pass
+
+        class Revoked(FakeClient):
+            async def send_message(self, entity, text, link_preview=True):
+                raise AuthKeyUnregisteredError
+
+        with mock.patch.object(tg, "notify_revoked") as notify:
+            with self.assertRaises(tg.SessionRevoked):
+                self.send([item(1, username="ali"), item(2, username="vali")], Revoked())
+        notify.assert_called_once()
 
     def test_per_student_errors(self):
         client = FakeClient(unknown={"yoq", "+998900000000"})
@@ -239,6 +254,10 @@ class LoginCommandTests(SimpleTestCase):
         )
         self.settings.enable()
         self.addCleanup(self.settings.disable)
+        # Bazasiz test: ogohlantirish bayrog'ini tozalash (SenderLink) alohida tekshiriladi.
+        marker = mock.patch("academy.management.commands.telegram_login._mark_linked")
+        self.mark_linked = marker.start()
+        self.addCleanup(marker.stop)
 
     def run_cmd(self, client, *args):
         from io import StringIO

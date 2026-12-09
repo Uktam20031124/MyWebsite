@@ -6,6 +6,14 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && ""(n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#: academy/audit.py:100
+msgid "Ochiq testni yoqdi/o‘chirdi"
+msgstr "Включил/выключил открытый тест"
+
+#: academy/audit.py:101
+msgid "Ochiq testni o‘chirdi"
+msgstr "Удалил открытый тест"
+
 #: academy/audit.py:34
 msgid "Tizimga kirdi"
 msgstr "Вошёл в систему"
@@ -35,236 +43,240 @@ msgid "Telegram QR-kodini yangiladi"
 msgstr "Обновил QR-код Telegram"
 
 #: academy/audit.py:41
+msgid "Telegram ulanishini tekshirdi"
+msgstr "Проверил подключение Telegram"
+
+#: academy/audit.py:42
+msgid "Umumiy Telegram akkauntini qayta ulashni boshladi"
+msgstr "Начал переподключение общего аккаунта Telegram"
+
+#: academy/audit.py:43
+msgid "Umumiy Telegram akkauntini tekshirdi"
+msgstr "Проверил общий аккаунт Telegram"
+
+#: academy/audit.py:44
 msgid "Guruh yaratdi"
 msgstr "Создал группу"
 
-#: academy/audit.py:42
+#: academy/audit.py:45
 msgid "Guruhni tahrirladi"
 msgstr "Изменил группу"
 
-#: academy/audit.py:43
+#: academy/audit.py:46
 msgid "Guruhni o‘chirdi"
 msgstr "Удалил группу"
 
-#: academy/audit.py:44
+#: academy/audit.py:47
 msgid "Darsni boshladi"
 msgstr "Начал занятие"
 
-#: academy/audit.py:45
+#: academy/audit.py:48
 msgid "Dasturga mavzu qo‘shdi"
 msgstr "Добавил тему в программу"
 
-#: academy/audit.py:46
+#: academy/audit.py:49
 msgid "Dastur mavzusi holatini o‘zgartirdi"
 msgstr "Изменил статус темы программы"
 
-#: academy/audit.py:47
+#: academy/audit.py:50
 msgid "Aloqa havolasini o‘zgartirdi"
 msgstr "Изменил ссылку для контактов"
 
-#: academy/audit.py:48
+#: academy/audit.py:51
 msgid "Guruhga shaxsiy sahifalarni yubordi"
 msgstr "Отправил группе личные страницы"
 
-#: academy/audit.py:49
+#: academy/audit.py:52
 msgid "Reytingni guruh chatiga yubordi"
 msgstr "Отправил рейтинг в чат группы"
 
-#: academy/audit.py:50
+#: academy/audit.py:53
 msgid "Guruh Telegram chatini belgiladi"
 msgstr "Указал Telegram-чат группы"
 
-#: academy/audit.py:51
+#: academy/audit.py:54
 msgid "Shogird qo‘shdi"
 msgstr "Добавил ученика"
 
-#: academy/audit.py:52
+#: academy/audit.py:55
 msgid "Shogirdni tahrirladi"
 msgstr "Изменил ученика"
 
-#: academy/audit.py:53
+#: academy/audit.py:56
 msgid "Shogirdni o‘chirdi"
 msgstr "Удалил ученика"
 
-#: academy/audit.py:54
+#: academy/audit.py:57
 msgid "Aloqa ma’lumotlarini import qildi"
 msgstr "Импортировал контакты"
 
-#: academy/audit.py:55
+#: academy/audit.py:58
 msgid "Shaxsiy sahifa havolasini yubordi/yangiladi"
 msgstr "Отправил/обновил ссылку на личную страницу"
 
-#: academy/audit.py:56
+#: academy/audit.py:59
 msgid "Sertifikat yaratdi"
 msgstr "Создал сертификат"
 
-#: academy/audit.py:57
+#: academy/audit.py:60
 msgid "Sertifikat yubordi"
 msgstr "Отправил сертификат"
 
-#: academy/audit.py:58
+#: academy/audit.py:61
 msgid "Profilga kirish ruxsatini o‘zgartirdi"
 msgstr "Изменил доступ к профилю"
 
-#: academy/audit.py:59
+#: academy/audit.py:62
 msgid "A’lochi unvonini o‘zgartirdi"
 msgstr "Изменил звание «Отличник»"
 
-#: academy/audit.py:60
+#: academy/audit.py:63
 msgid "Quvvat sovg‘a qildi"
 msgstr "Подарил энергию"
 
-#: academy/audit.py:61
+#: academy/audit.py:64
 msgid "Quvvat sovg‘asini bekor qildi"
 msgstr "Отменил подарок энергии"
 
-#: academy/audit.py:62
+#: academy/audit.py:65
 msgid "Test uchun mavzularni belgiladi"
 msgstr "Отметил темы для тестов"
 
-#: academy/audit.py:63
+#: academy/audit.py:66
 msgid "Test so‘roviga javob berdi"
 msgstr "Ответил на запрос теста"
 
-#: academy/audit.py:64
+#: academy/audit.py:67
 msgid "Mukofot qo‘shdi"
 msgstr "Добавил награду"
 
-#: academy/audit.py:65
+#: academy/audit.py:68
 msgid "Mukofotni tahrirladi"
 msgstr "Изменил награду"
 
-#: academy/audit.py:66
+#: academy/audit.py:69
 msgid "Mukofot so‘roviga javob berdi"
 msgstr "Ответил на запрос награды"
 
-#: academy/audit.py:67
+#: academy/audit.py:70
 msgid "Ro‘yxatdan o‘tish havolasini yaratdi"
 msgstr "Создал ссылку для регистрации"
 
-#: academy/audit.py:68
+#: academy/audit.py:71
 msgid "Arizani ko‘rib chiqdi"
 msgstr "Рассмотрел заявку"
 
-#: academy/audit.py:69
+#: academy/audit.py:72
 msgid "Arizalarni ommaviy tasdiqladi"
 msgstr "Массово одобрил заявки"
 
-#: academy/audit.py:70
+#: academy/audit.py:73
 msgid "Ro‘yxatdan o‘tish havolasini o‘zgartirdi"
 msgstr "Изменил ссылку для регистрации"
 
-#: academy/audit.py:71
+#: academy/audit.py:74
 msgid "Mavzu yaratdi"
 msgstr "Создал тему"
 
-#: academy/audit.py:72
+#: academy/audit.py:75
 msgid "Mavzuni tahrirladi"
 msgstr "Изменил тему"
 
-#: academy/audit.py:73
+#: academy/audit.py:76
 msgid "Mavzuni o‘chirdi"
 msgstr "Удалил тему"
 
-#: academy/audit.py:74
+#: academy/audit.py:77
 msgid "Mavzularni import qildi"
 msgstr "Импортировал темы"
 
-#: academy/audit.py:75
+#: academy/audit.py:78
 msgid "Bo‘lim yaratdi"
 msgstr "Создал раздел"
 
-#: academy/audit.py:76
+#: academy/audit.py:79
 msgid "Bo‘limni tahrirladi"
 msgstr "Изменил раздел"
 
-#: academy/audit.py:77
+#: academy/audit.py:80
 msgid "Bo‘limni o‘chirdi"
 msgstr "Удалил раздел"
 
-#: academy/audit.py:78
+#: academy/audit.py:81
 msgid "Dars yozdi"
 msgstr "Записал занятие"
 
-#: academy/audit.py:79
+#: academy/audit.py:82
 msgid "Darsni tahrirladi"
 msgstr "Изменил занятие"
 
-#: academy/audit.py:80
+#: academy/audit.py:83
 msgid "Darsni o‘chirdi"
 msgstr "Удалил занятие"
 
-#: academy/audit.py:81
+#: academy/audit.py:84
 msgid "Darsni o‘tildi deb belgiladi"
 msgstr "Отметил занятие проведённым"
 
-#: academy/audit.py:82
+#: academy/audit.py:85
 msgid "Yo‘qlama qildi"
 msgstr "Отметил посещаемость"
 
-#: academy/audit.py:83
+#: academy/audit.py:86
 msgid "Test savollarini tahrirladi"
 msgstr "Изменил вопросы теста"
 
-#: academy/audit.py:84
+#: academy/audit.py:87
 msgid "Testni o‘chirdi"
 msgstr "Удалил тест"
 
-#: academy/audit.py:85
+#: academy/audit.py:88
 msgid "Test jo‘natdi"
 msgstr "Отправил тест"
 
-#: academy/audit.py:86
+#: academy/audit.py:89
 msgid "Test havolalarini yubordi"
 msgstr "Отправил ссылки на тест"
 
-#: academy/audit.py:87
+#: academy/audit.py:90
 msgid "Qayta topshirish testini yaratdi"
 msgstr "Создал тест для пересдачи"
 
-#: academy/audit.py:88
+#: academy/audit.py:91
 msgid "Test jo‘natmasini o‘chirdi"
 msgstr "Удалил отправку теста"
 
-#: academy/audit.py:89
+#: academy/audit.py:92
 msgid "Test havolasini yangiladi"
 msgstr "Обновил ссылку на тест"
 
-#: academy/audit.py:90
+#: academy/audit.py:93
 msgid "Ogohlantirish bo‘yicha qaror qildi"
 msgstr "Принял решение по предупреждению"
 
-#: academy/audit.py:91
+#: academy/audit.py:94
 msgid "Ogohlantirishlarni ommaviy kechirdi"
 msgstr "Массово простил предупреждения"
 
-#: academy/audit.py:92
+#: academy/audit.py:95
 msgid "Javoblarni ko‘rish so‘roviga javob berdi"
 msgstr "Ответил на запрос просмотра ответов"
 
-#: academy/audit.py:93
+#: academy/audit.py:96
 msgid "Javoblarni ko‘rish so‘rovlarini ommaviy tasdiqladi"
 msgstr "Массово одобрил запросы просмотра ответов"
 
-#: academy/audit.py:94
+#: academy/audit.py:97
 msgid "Uyga vazifani baholadi"
 msgstr "Оценил домашнее задание"
 
-#: academy/audit.py:95
+#: academy/audit.py:98
 msgid "Ochiq test yaratdi"
 msgstr "Создал открытый тест"
 
-#: academy/audit.py:96
+#: academy/audit.py:99
 msgid "Ochiq testga taklif yubordi"
 msgstr "Отправил приглашение на открытый тест"
-
-#: academy/audit.py:97
-msgid "Ochiq testni yoqdi/o‘chirdi"
-msgstr "Включил/выключил открытый тест"
-
-#: academy/audit.py:98
-msgid "Ochiq testni o‘chirdi"
-msgstr "Удалил открытый тест"
 
 #: academy/bonus.py:68
 msgid "Bugungi limit tugadi ({n} ta savol). Ertaga davom eting!"
@@ -378,7 +390,7 @@ msgstr "Те же вопросы в том же порядке, правильн
 msgid "Kamida bitta savol yozing."
 msgstr "Напишите хотя бы один вопрос."
 
-#: academy/forms.py:36 academy/forms.py:685 academy/models.py:1821 templates/academy/login.html
+#: academy/forms.py:36 academy/forms.py:685 academy/models.py:1852 templates/academy/login.html
 msgid "Login"
 msgstr "Логин"
 
@@ -390,7 +402,7 @@ msgstr "Email (Gmail)"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: academy/forms.py:370 academy/models.py:214 academy/teachers.py:68 academy/templatetags/ui.py:245
+#: academy/forms.py:370 academy/models.py:214 academy/teachers.py:70 academy/templatetags/ui.py:245
 msgid "Shogirdlar"
 msgstr "Ученики"
 
@@ -458,7 +470,7 @@ msgstr "Ваше имя"
 msgid "— ismingizni tanlang —"
 msgstr "— выберите своё имя —"
 
-#: academy/forms.py:454 academy/forms.py:504 academy/models.py:1759 templates/academy/contacts/self.html
+#: academy/forms.py:454 academy/forms.py:504 academy/models.py:1759 academy/models.py:1798
 msgid "Telegram username"
 msgstr "Username в Telegram"
 
@@ -578,7 +590,7 @@ msgstr "Доступные разделы"
 msgid "O‘qituvchi panelida qaysi bo‘limlar ko‘rinadi. Har bir bo‘limda u faqat o‘z guruhlarining ma’lumotini ko‘radi. “Mening guruhlarim” va “Test jo‘natish” doim ochiq."
 msgstr "Какие разделы видит преподаватель в своей панели. В каждом разделе он видит только данные своих групп. «Мои группы» и «Отправка теста» открыты всегда."
 
-#: academy/forms.py:713 academy/models.py:1772
+#: academy/forms.py:713 academy/models.py:1774
 msgid "Bir dars uchun (so‘m)"
 msgstr "За одно занятие (сум)"
 
@@ -586,7 +598,7 @@ msgstr "За одно занятие (сум)"
 msgid "O‘tilgan har bir dars uchun. Oylik = darslar × shu summa + qat’iy qism."
 msgstr "За каждое проведённое занятие. Зарплата = занятия × эта сумма + фиксированная часть."
 
-#: academy/forms.py:721 academy/models.py:1773
+#: academy/forms.py:721 academy/models.py:1775
 msgid "Oylik qat’iy qism (so‘m)"
 msgstr "Фиксированная часть в месяц (сум)"
 
@@ -866,7 +878,7 @@ msgstr "Принята"
 msgid "Rad etilgan"
 msgstr "Отклонена"
 
-#: academy/models.py:1390 academy/models.py:1857 templates/academy/groups/detail.html templates/academy/homework/_submission.html
+#: academy/models.py:1390 academy/models.py:1888 templates/academy/groups/detail.html templates/academy/homework/_submission.html
 msgid "Havola"
 msgstr "Ссылка"
 
@@ -886,7 +898,7 @@ msgstr "Рассмотрено"
 msgid "Ariza"
 msgstr "Заявка"
 
-#: academy/models.py:1414 academy/teachers.py:89 templates/academy/base.html templates/academy/registrations/list.html
+#: academy/models.py:1414 academy/teachers.py:91 templates/academy/base.html templates/academy/registrations/list.html
 msgid "Arizalar"
 msgstr "Заявки"
 
@@ -934,7 +946,7 @@ msgstr "Подготовка к новой теме"
 msgid "Mustahkamlashlar"
 msgstr "Закрепления"
 
-#: academy/models.py:1512 academy/models.py:1613 academy/models.py:1878
+#: academy/models.py:1512 academy/models.py:1613 academy/models.py:1909
 msgid "Quvvat ⚡️"
 msgstr "Энергия ⚡️"
 
@@ -1106,7 +1118,7 @@ msgstr "Автоматическое действие"
 msgid "“A’lochi unvoni”: tasdiqlanishi bilan o‘quvchi ismi hamma joyda oltin rangda, medal bilan ko‘rinadi va sertifikatga “A’lochi” muhri tushadi."
 msgstr "«Звание Отличник»: сразу после одобрения имя ученика везде показывается золотым цветом с медалью, а в сертификат добавляется печать «Отличник»."
 
-#: academy/models.py:1686 academy/models.py:1868 academy/models.py:204 academy/models.py:526
+#: academy/models.py:1686 academy/models.py:1899 academy/models.py:204 academy/models.py:526
 msgid "Izoh"
 msgstr "Описание"
 
@@ -1166,153 +1178,161 @@ msgstr "Ожидается QR"
 msgid "2 bosqichli parol kutilmoqda"
 msgstr "Ожидается пароль двухэтапной проверки"
 
-#: academy/models.py:1751
+#: academy/models.py:1751 templates/academy/teachers/telegram.html
 msgid "Ulangan"
 msgstr "Подключён"
 
-#: academy/models.py:1757
+#: academy/models.py:1757 academy/models.py:1796 templates/academy/teachers/telegram.html
 msgid "Telegram ID"
 msgstr "Telegram ID"
 
-#: academy/models.py:1758
+#: academy/models.py:1758 academy/models.py:1797
 msgid "Telegram nomi"
 msgstr "Имя в Telegram"
 
-#: academy/models.py:1760 templates/academy/teachers/list.html
+#: academy/models.py:1760 academy/models.py:1799 templates/academy/teachers/list.html templates/academy/teachers/telegram.html
 msgid "Telegram ulangan"
 msgstr "Telegram подключён"
 
-#: academy/models.py:1770
+#: academy/models.py:1762 academy/models.py:1800 templates/academy/base.html templates/academy/teachers/list.html
+msgid "Telegram sessiyasi bekor qilingan"
+msgstr "Сессия Telegram отменена"
+
+#: academy/models.py:1772
 msgid "Ruxsat etilgan bo‘limlar"
 msgstr "Разрешённые разделы"
 
-#: academy/models.py:1777 academy/models.py:1792 academy/models.py:450 academy/models.py:91
+#: academy/models.py:1779 academy/models.py:1823 academy/models.py:450 academy/models.py:91
 msgid "O‘qituvchi"
 msgstr "Преподаватель"
 
-#: academy/models.py:1778 templates/academy/base.html templates/academy/teachers/action_log.html templates/academy/teachers/edit.html
+#: academy/models.py:1780 templates/academy/base.html templates/academy/teachers/action_log.html templates/academy/teachers/edit.html
 msgid "O‘qituvchilar"
 msgstr "Преподаватели"
 
-#: academy/models.py:1794 templates/academy/teachers/report.html
+#: academy/models.py:1808 academy/models.py:1809
+msgid "Umumiy Telegram akkaunti"
+msgstr "Общий аккаунт Telegram"
+
+#: academy/models.py:1825 templates/academy/teachers/report.html
 msgid "Oy"
 msgstr "Месяц"
 
-#: academy/models.py:1794
+#: academy/models.py:1825
 msgid "Oyning 1-sanasi."
 msgstr "1-е число месяца."
 
-#: academy/models.py:1795
+#: academy/models.py:1826
 msgid "O‘tilgan darslar"
 msgstr "Проведённые занятия"
 
-#: academy/models.py:1796
+#: academy/models.py:1827
 msgid "Summa (so‘m)"
 msgstr "Сумма (сум)"
 
-#: academy/models.py:1797
+#: academy/models.py:1828
 msgid "To‘langan"
 msgstr "Выплачено"
 
-#: academy/models.py:1801
+#: academy/models.py:1832
 msgid "O‘qituvchi maoshi"
 msgstr "Зарплата преподавателя"
 
-#: academy/models.py:1802
+#: academy/models.py:1833
 msgid "O‘qituvchilar maoshi"
 msgstr "Зарплаты преподавателей"
 
-#: academy/models.py:1819
+#: academy/models.py:1850
 msgid "Foydalanuvchi"
 msgstr "Пользователь"
 
-#: academy/models.py:1822 templates/academy/base.html templates/academy/teachers/action_log.html
+#: academy/models.py:1853 templates/academy/base.html templates/academy/teachers/action_log.html
 msgid "Amal"
 msgstr "Действие"
 
-#: academy/models.py:1823 templates/academy/teachers/action_log.html
+#: academy/models.py:1854 templates/academy/teachers/action_log.html
 msgid "Obyekt"
 msgstr "Объект"
 
-#: academy/models.py:1824
+#: academy/models.py:1855
 msgid "Manzil"
 msgstr "Адрес"
 
-#: academy/models.py:1825 templates/academy/teachers/action_log.html
+#: academy/models.py:1856 templates/academy/teachers/action_log.html
 msgid "IP"
 msgstr "IP"
 
-#: academy/models.py:1826 templates/academy/quiz/open_detail.html templates/academy/teachers/action_log.html
+#: academy/models.py:1857 templates/academy/quiz/open_detail.html templates/academy/teachers/action_log.html
 msgid "Vaqt"
 msgstr "Время"
 
-#: academy/models.py:1830
+#: academy/models.py:1861
 msgid "Harakat"
 msgstr "Действие"
 
-#: academy/models.py:1831 templates/academy/teachers/action_log.html templates/academy/teachers/list.html
+#: academy/models.py:1862 templates/academy/teachers/action_log.html templates/academy/teachers/list.html
 msgid "Harakatlar jurnali"
 msgstr "Журнал действий"
 
-#: academy/models.py:1847
+#: academy/models.py:1878
 msgid "Tekshirilmoqda"
 msgstr "На проверке"
 
-#: academy/models.py:1848
+#: academy/models.py:1879
 msgid "Baholangan"
 msgstr "Оценено"
 
-#: academy/models.py:1854 academy/models.py:456 academy/models.py:512 academy/models.py:776
+#: academy/models.py:1885 academy/models.py:456 academy/models.py:512 academy/models.py:776
 msgid "Dars"
 msgstr "Урок"
 
-#: academy/models.py:1856 academy/models.py:744 templates/academy/portal/homework.html
+#: academy/models.py:1887 academy/models.py:744 templates/academy/portal/homework.html
 msgid "Javob"
 msgstr "Ответ"
 
-#: academy/models.py:1858
+#: academy/models.py:1889
 msgid "Fayl"
 msgstr "Файл"
 
-#: academy/models.py:1859
+#: academy/models.py:1890
 msgid "Fayl nomi"
 msgstr "Имя файла"
 
-#: academy/models.py:1860 templates/academy/quiz/open_review.html templates/academy/quiz/review.html
+#: academy/models.py:1891 templates/academy/quiz/open_review.html templates/academy/quiz/review.html
 msgid "Topshirilgan"
 msgstr "Сдан"
 
-#: academy/models.py:1861
+#: academy/models.py:1892
 msgid "Vaqtida"
 msgstr "Вовремя"
 
-#: academy/models.py:1866 templates/academy/groups/journal.html templates/academy/homework/_submission.html templates/academy/lessons/attendance.html
+#: academy/models.py:1897 templates/academy/groups/journal.html templates/academy/homework/_submission.html templates/academy/lessons/attendance.html
 msgid "Ball"
 msgstr "Балл"
-
-#: academy/models.py:1875
-msgid "Tekshirgan"
-msgstr "Проверил"
-
-#: academy/models.py:1877
-msgid "Tekshirilgan"
-msgstr "Проверено"
-
-#: academy/models.py:1882 academy/models.py:440 templates/academy/lessons/detail.html templates/academy/portal/homework.html
-msgid "Uyga vazifa"
-msgstr "Домашнее задание"
-
-#: academy/models.py:1883 academy/teachers.py:115 templates/academy/base.html templates/academy/homework/list.html
-msgid "Uyga vazifalar"
-msgstr "Домашние задания"
 
 #: academy/models.py:190
 msgid "Profilga kirish so'ralgan"
 msgstr "Запрошен вход в профиль"
 
+#: academy/models.py:1906
+msgid "Tekshirgan"
+msgstr "Проверил"
+
+#: academy/models.py:1908
+msgid "Tekshirilgan"
+msgstr "Проверено"
+
 #: academy/models.py:191
 msgid "Profil ochiq (gacha)"
 msgstr "Профиль открыт (до)"
+
+#: academy/models.py:1913 academy/models.py:440 templates/academy/lessons/detail.html templates/academy/portal/homework.html
+msgid "Uyga vazifa"
+msgstr "Домашнее задание"
+
+#: academy/models.py:1914 academy/teachers.py:117 templates/academy/base.html templates/academy/homework/list.html
+msgid "Uyga vazifalar"
+msgstr "Домашние задания"
 
 #: academy/models.py:194
 msgid "Test uchun ruxsat etilgan mavzular"
@@ -1510,7 +1530,7 @@ msgstr "Комментарий к уроку"
 msgid "To'xtatilgan"
 msgstr "Приостановлена"
 
-#: academy/models.py:457 academy/teachers.py:94 academy/templatetags/ui.py:248 templates/academy/base.html
+#: academy/models.py:457 academy/teachers.py:96 academy/templatetags/ui.py:248 templates/academy/base.html
 msgid "Darslar"
 msgstr "Уроки"
 
@@ -1658,7 +1678,7 @@ msgstr "Отправка теста"
 msgid "Test jo'natmalari"
 msgstr "Отправки тестов"
 
-#: academy/models.py:98 academy/teachers.py:49 academy/templatetags/ui.py:246 templates/academy/base.html
+#: academy/models.py:98 academy/teachers.py:51 academy/templatetags/ui.py:246 templates/academy/base.html
 msgid "Guruhlar"
 msgstr "Группы"
 
@@ -1962,121 +1982,141 @@ msgstr "Эта тема уже открыта."
 msgid "Bu mavzuni hozir ochib bo‘lmaydi — navbatdagi mavzulardan birini tanlang."
 msgstr "Эту тему сейчас открыть нельзя — выберите одну из следующих тем."
 
-#: academy/teacher_views.py:170
+#: academy/teacher_views.py:115
+msgid "Telegram ishlayapti: {name} — xabarlar shu akkauntdan yuboriladi."
+msgstr "Telegram работает: {name} — сообщения отправляются с этого аккаунта."
+
+#: academy/teacher_views.py:187
+msgid "Telegram sessiyangiz bekor qilingan — QR-kod orqali qayta ulang."
+msgstr "Ваша сессия Telegram отменена — переподключите через QR-код."
+
+#: academy/teacher_views.py:249
+msgid "Umumiy Telegram sessiyasi bekor qilingan — QR-kod orqali qayta ulang."
+msgstr "Общая сессия Telegram отменена — переподключите через QR-код."
+
+#: academy/teacher_views.py:287
 msgid "O‘qituvchi yaratildi: login “{username}”. Birinchi kirishda Telegramini QR-kod orqali ulaydi."
 msgstr "Преподаватель создан: логин «{username}». При первом входе он подключит свой Telegram через QR-код."
 
-#: academy/teacher_views.py:202
+#: academy/teacher_views.py:319
 msgid "O‘qituvchi saqlandi."
 msgstr "Преподаватель сохранён."
 
-#: academy/teacher_views.py:264
+#: academy/teacher_views.py:381
 msgid "{name}: to‘lov belgisi olib tashlandi."
 msgstr "{name}: отметка о выплате снята."
 
-#: academy/teacher_views.py:269
+#: academy/teacher_views.py:386
 msgid "{name}: {month} uchun {amount} so‘m to‘landi deb belgilandi."
 msgstr "{name}: за {month} отмечено как выплачено {amount} сум."
 
-#: academy/teacher_views.py:325
+#: academy/teacher_views.py:442
 msgid "{name}: Telegram uzildi — keyingi kirishda QR-kod orqali qayta ulaydi."
 msgstr "{name}: Telegram отключён — при следующем входе нужно подключить заново через QR-код."
 
-#: academy/teachers.py:107
+#: academy/teachers.py:109
 msgid "Mavzular (ko‘rish va taqdimot)"
 msgstr "Темы (просмотр и презентации)"
 
-#: academy/teachers.py:112
+#: academy/teachers.py:114
 msgid "Testlar (jo‘natmalar ro‘yxati)"
 msgstr "Тесты (список отправок)"
 
-#: academy/teachers.py:116 templates/academy/base.html templates/academy/portal/student.html templates/academy/shop/rewards.html
+#: academy/teachers.py:118 templates/academy/base.html templates/academy/portal/student.html templates/academy/shop/rewards.html
 msgid "Mukofotlar"
 msgstr "Награды"
 
-#: academy/teachers.py:117 templates/academy/base.html templates/academy/quiz/warnings.html
+#: academy/teachers.py:119 templates/academy/base.html templates/academy/quiz/warnings.html
 msgid "Ogohlantirishlar"
 msgstr "Предупреждения"
 
-#: academy/teachers.py:120 templates/academy/base.html templates/academy/quiz/review_requests.html templates/academy/shop/rewards.html
+#: academy/teachers.py:122 templates/academy/base.html templates/academy/quiz/review_requests.html templates/academy/shop/rewards.html
 msgid "So‘rovlar"
 msgstr "Запросы"
 
-#: academy/teachers.py:325
+#: academy/teachers.py:328
 msgid "Bu bo‘lim faqat bosh ustoz uchun."
 msgstr "Этот раздел доступен только главному учителю."
 
-#: academy/teachers.py:366
+#: academy/teachers.py:391
 msgid "Telegram serveriga ulanib bo‘lmadi — keyinroq qayta urinib ko‘ring."
 msgstr "Не удалось подключиться к серверу Telegram — попробуйте позже."
 
-#: academy/teachers.py:367
+#: academy/teachers.py:392
 msgid "Telegramni ulashda xato: {name}"
 msgstr "Ошибка подключения Telegram: {name}"
 
-#: academy/teachers.py:414
+#: academy/teachers.py:445
 msgid "QR-kod skanerlanmadi — “Yangi QR-kod” tugmasini bosing."
 msgstr "QR-код не отсканирован — нажмите «Новый QR-код»."
 
-#: academy/teachers.py:440
+#: academy/teachers.py:456
+msgid "Bu akkaunt ({id}) tizimning yuboruvchi akkaunti ({sender_id}) emas — o‘sha akkaunt bilan skanerlang."
+msgstr "Этот аккаунт ({id}) не является аккаунтом-отправителем системы ({sender_id}) — отсканируйте с того аккаунта."
+
+#: academy/teachers.py:479
 msgid "2 bosqichli parol noto‘g‘ri — qayta kiriting."
 msgstr "Неверный пароль двухэтапной проверки — введите снова."
 
-#: academy/teachers.py:441
-msgid "Parol kiritilmadi — “Yangi QR-kod” tugmasini bosib qayta urinib ko‘ring."
-msgstr "Пароль не введён — нажмите «Новый QR-код» и попробуйте снова."
-
-#: academy/teachers.py:46 templates/academy/base.html templates/academy/timetable.html
+#: academy/teachers.py:48 templates/academy/base.html templates/academy/timetable.html
 msgid "Dars jadvali"
 msgstr "Расписание"
 
-#: academy/teachers.py:65
+#: academy/teachers.py:480
+msgid "Parol kiritilmadi — “Yangi QR-kod” tugmasini bosib qayta urinib ko‘ring."
+msgstr "Пароль не введён — нажмите «Новый QR-код» и попробуйте снова."
+
+#: academy/teachers.py:67
 msgid "Guruh ochish (yangi guruh — o‘ziga biriktiriladi)"
 msgstr "Создание групп (новая группа закрепляется за ним)"
 
-#: academy/telegram_sender.py:124
+#: academy/telegram_sender.py:145
+msgid "Telegram sessiyasi bekor qilingan (Telegram → Sozlamalar → Qurilmalar'dan chiqarilgan bo‘lishi mumkin). “Telegram” bo‘limida QR-kod orqali qayta ulang."
+msgstr "Сессия Telegram отменена (возможно, её завершили в Telegram → Настройки → Устройства). Переподключите через QR-код в разделе «Telegram»."
+
+#: academy/telegram_sender.py:153
 msgid "Telegramingizni “Telegram” sahifasida QR-kod orqali ulang."
 msgstr "Подключите свой Telegram через QR-код на странице «Telegram»."
 
-#: academy/telegram_sender.py:126
+#: academy/telegram_sender.py:155
 msgid ".env faylga TELEGRAM_API_ID va TELEGRAM_API_HASH yozing (my.telegram.org → API development tools), so‘ng `python manage.py telegram_login`."
 msgstr "Укажите в файле .env TELEGRAM_API_ID и TELEGRAM_API_HASH (my.telegram.org → API development tools), затем выполните `python manage.py telegram_login`."
 
-#: academy/telegram_sender.py:130
+#: academy/telegram_sender.py:159
 msgid "`python manage.py telegram_login` buyrug‘i bilan akkauntga ulaning."
 msgstr "Подключите аккаунт командой `python manage.py telegram_login`."
 
-#: academy/telegram_sender.py:177
-msgid "Telegram sessiyasi eskirgan. "
-msgstr "Сессия Telegram устарела."
-
-#: academy/telegram_sender.py:181
+#: academy/telegram_sender.py:216
 msgid "Ulangan akkaunt ({id}) ruxsat etilganidan ({sender_id}) farq qiladi — xabar yuborilmadi."
 msgstr "Подключённый аккаунт ({id}) отличается от разрешённого ({sender_id}) — сообщение не отправлено."
 
-#: academy/telegram_sender.py:201
+#: academy/telegram_sender.py:236
 msgid "bu raqamda Telegram yo‘q yoki raqam yashirilgan"
 msgstr "у этого номера нет Telegram или номер скрыт"
 
-#: academy/telegram_sender.py:294
+#: academy/telegram_sender.py:331
 msgid "Telegram chat topilmadi — akkauntingiz shu guruhda a’zo ekanini va nom/ID to‘g‘riligini tekshiring."
 msgstr "Чат Telegram не найден — проверьте, что ваш аккаунт состоит в этой группе и имя/ID указаны верно."
 
-#: academy/telegram_sender.py:296
+#: academy/telegram_sender.py:333
 msgid "Guruhning Telegram chati ko‘rsatilmagan."
 msgstr "Не указан чат группы в Telegram."
 
-#: academy/telegram_sender.py:313
+#: academy/telegram_sender.py:350
 msgid "O‘quvchida Telegram username ham, telefon ham yo‘q."
 msgstr "У ученика нет ни username в Telegram, ни телефона."
 
-#: academy/telegram_sender.py:343 academy/telegram_sender.py:372
+#: academy/telegram_sender.py:380 academy/telegram_sender.py:419 academy/telegram_sender.py:450
 msgid "Telegram ulanmagan. "
 msgstr "Telegram не подключён."
 
-#: academy/telegram_sender.py:358 academy/telegram_sender.py:388
+#: academy/telegram_sender.py:403 academy/telegram_sender.py:469
 msgid "Telegram serveriga ulanib bo‘lmadi — internetni tekshiring."
 msgstr "Не удалось подключиться к серверу Telegram — проверьте интернет."
+
+#: academy/telegram_sender.py:436
+msgid "Telegram serveriga ulanib bo‘lmadi — keyinroq qayta tekshiring."
+msgstr "Не удалось подключиться к серверу Telegram — проверьте позже."
 
 #: academy/templatetags/ui.py:239 templates/academy/base.html templates/academy/login.html
 msgid "Tungi rejim"
@@ -2570,6 +2610,10 @@ msgstr "Очереди"
 msgid "O‘quv markazi"
 msgstr "Учебный центр"
 
+#: templates/academy/base.html templates/academy/teachers/telegram.html
+msgid "Qayta ulash"
+msgstr "Переподключить"
+
 #: templates/academy/base.html
 msgid "Qidirish yoki buyruq…"
 msgstr "Поиск или команда…"
@@ -2577,6 +2621,10 @@ msgstr "Поиск или команда…"
 #: templates/academy/base.html
 msgid "Sahifa"
 msgstr "Страница"
+
+#: templates/academy/base.html
+msgid "Sessiya bekor qilingan — qayta ulang"
+msgstr "Сессия отменена — переподключите"
 
 #: templates/academy/base.html
 msgid "Shaxsiy o‘quv CRM"
@@ -2598,6 +2646,10 @@ msgstr "Заявки, ожидающие проверки"
 msgid "Tekshirilmagan uyga vazifalar"
 msgstr "Непроверенные домашние задания"
 
+#: templates/academy/base.html templates/academy/teachers/telegram.html
+msgid "Telegram ulanishi"
+msgstr "Подключение Telegram"
+
 #: templates/academy/base.html templates/academy/lessons/attendance.html templates/academy/lessons/detail.html templates/academy/quiz/batch_list.html
 msgid "Test jo‘natish"
 msgstr "Отправить тест"
@@ -2605,6 +2657,10 @@ msgstr "Отправить тест"
 #: templates/academy/base.html
 msgid "Test paytida ogohlantirish olgan, hali ko‘rib chiqilmagan o‘quvchilar"
 msgstr "Ученики с предупреждениями во время теста, ещё не рассмотренные"
+
+#: templates/academy/base.html
+msgid "Umumiy akkaunt Telegram’dagi “Qurilmalar”dan chiqarilgan — test havolalari va eslatmalar yuborilmayapti."
+msgstr "Общий аккаунт отключён в «Устройствах» Telegram — ссылки на тесты и напоминания не отправляются."
 
 #: templates/academy/base.html
 msgid "Umumiy test havolasi yaratish"
@@ -6579,6 +6635,10 @@ msgid "bosh ustoz"
 msgstr "главный учитель"
 
 #: templates/academy/teachers/edit.html
+msgid "%(d)s da Telegram’dagi “Qurilmalar”dan chiqarilgan. O‘qituvchi keyingi kirishda QR-kod orqali qayta ulaydi."
+msgstr "%(d)s сессию завершили в «Устройствах» Telegram. Преподаватель переподключится через QR-код при следующем входе."
+
+#: templates/academy/teachers/edit.html
 msgid "Harakatlari"
 msgstr "Действия"
 
@@ -6597,6 +6657,10 @@ msgstr "Отключить Telegram"
 #: templates/academy/teachers/edit.html
 msgid "Ulangan: %(d)s. O‘qituvchi o‘z guruhlariga testlarni shu akkauntdan yuboradi."
 msgstr "Подключён: %(d)s. Преподаватель отправляет тесты своим группам с этого аккаунта."
+
+#: templates/academy/teachers/edit.html
+msgid "sessiya bekor qilingan"
+msgstr "сессия отменена"
 
 #: templates/academy/teachers/edit.html templates/academy/teachers/home.html
 msgid "ulangan"
@@ -6637,6 +6701,10 @@ msgstr "Здравствуйте, %(name)s!"
 #: templates/academy/teachers/home.html
 msgid "So‘nggi testlar"
 msgstr "Последние тесты"
+
+#: templates/academy/teachers/home.html
+msgid "Tekshirish yoki qayta ulash"
+msgstr "Проверить или переподключить"
 
 #: templates/academy/teachers/home.html
 msgid "o‘quvchilar"
@@ -6682,7 +6750,7 @@ msgstr "Создайте каждому преподавателю логин и
 msgid "Ruxsatlar"
 msgstr "Доступ"
 
-#: templates/academy/teachers/list.html
+#: templates/academy/teachers/list.html templates/academy/teachers/telegram.html
 msgid "Telegram ulanmagan"
 msgstr "Telegram не подключён"
 
@@ -6771,24 +6839,52 @@ msgid "narx kiritilmagan"
 msgstr "ставка не указана"
 
 #: templates/academy/teachers/telegram.html
+msgid "%(d)s da Telegram sessiyangiz bekor qilingan (Telegram’dagi “Qurilmalar”dan chiqarilgan). Testlar yuborilishi uchun QR-kod orqali qayta ulang — bu bir daqiqa oladi."
+msgstr "%(d)s ваша сессия Telegram была отменена (завершена в «Устройствах» Telegram). Чтобы тесты отправлялись, переподключите через QR-код — это займёт минуту."
+
+#: templates/academy/teachers/telegram.html
 msgid "2 bosqichli parol so‘ralsa — shu sahifada kiriting."
 msgstr "Если спросят пароль двухэтапной проверки — введите его на этой странице."
 
 #: templates/academy/teachers/telegram.html
-msgid "Akkauntingiz faqat sizning guruhlaringizga test havolalarini yuborish uchun ishlatiladi. Kirish kaliti serverda alohida, faqat tizim o‘qiy oladigan faylda saqlanadi."
-msgstr "Ваш аккаунт используется только для отправки ссылок на тесты вашим группам. Ключ доступа хранится на сервере в отдельном файле, доступном только системе."
+msgid "Akkaunt"
+msgstr "Аккаунт"
 
 #: templates/academy/teachers/telegram.html
 msgid "Akkauntingizda 2 bosqichli parol yoqilgan — uni kiriting"
 msgstr "В аккаунте включена двухэтапная проверка — введите пароль"
 
 #: templates/academy/teachers/telegram.html
+msgid "Bekor qilingan"
+msgstr "Отменено"
+
+#: templates/academy/teachers/telegram.html
 msgid "Birinchi kirish · bir marta"
 msgstr "Первый вход · один раз"
 
 #: templates/academy/teachers/telegram.html
+msgid "Bosh ustoz va xodimlar yuboradigan test havolalari, eslatmalar va zaxiralar shu akkauntdan ketadi."
+msgstr "С этого аккаунта отправляются ссылки на тесты, напоминания и резервные копии от главного преподавателя и сотрудников."
+
+#: templates/academy/teachers/telegram.html
 msgid "Chapdagi QR-kodni skanerlang (telefon kamerasi emas — aynan Telegram ichidan)."
 msgstr "Отсканируйте QR-код слева (не камерой телефона — именно из Telegram)."
+
+#: templates/academy/teachers/telegram.html
+msgid "Faqat tizimning yuboruvchi akkaunti (ID %(id)s) qabul qilinadi — boshqa akkaunt skanerlasa, ulanish darhol bekor qilinadi."
+msgstr "Принимается только аккаунт-отправитель системы (ID %(id)s) — если отсканирует другой аккаунт, подключение сразу отменяется."
+
+#: templates/academy/teachers/telegram.html
+msgid "Holatni tekshirish"
+msgstr "Проверить состояние"
+
+#: templates/academy/teachers/telegram.html
+msgid "Kirish kaliti serverda alohida, faqat tizim o‘qiy oladigan faylda saqlanadi."
+msgstr "Ключ доступа хранится на сервере в отдельном файле, который может читать только система."
+
+#: templates/academy/teachers/telegram.html
+msgid "QR orqali ulash"
+msgstr "Подключить через QR"
 
 #: templates/academy/teachers/telegram.html
 msgid "QR-kod har 25 soniyada yangilanadi."
@@ -6801,6 +6897,14 @@ msgstr "QR-код готовится…"
 #: templates/academy/teachers/telegram.html
 msgid "Qanday ulanadi?"
 msgstr "Как подключить?"
+
+#: templates/academy/teachers/telegram.html
+msgid "Sessiya bekor qilingan"
+msgstr "Сессия отменена"
+
+#: templates/academy/teachers/telegram.html
+msgid "Sizning akkauntingiz"
+msgstr "Ваш аккаунт"
 
 #: templates/academy/teachers/telegram.html
 msgid "Sozlamalar → Qurilmalar → “Kompyuterni ulash” (Link Desktop Device)."
@@ -6819,16 +6923,40 @@ msgid "Telegramingizni ulang"
 msgstr "Подключите свой Telegram"
 
 #: templates/academy/teachers/telegram.html
-msgid "Telegramni ulash"
-msgstr "Подключение Telegram"
+msgid "Telegramni qayta ulang"
+msgstr "Переподключите Telegram"
+
+#: templates/academy/teachers/telegram.html
+msgid "Telegram’da “Sozlamalar → Qurilmalar”dan bu sessiya o‘chirilgan (yoki akkauntdan chiqilgan). Xabarlar yuborilmaydi — quyidagi tugma bilan QR-kod orqali qayta ulang."
+msgstr "Эту сессию завершили в Telegram в «Настройки → Устройства» (или вышли из аккаунта). Сообщения не отправляются — переподключите через QR-код кнопкой ниже."
+
+#: templates/academy/teachers/telegram.html
+msgid "Testlar o‘quvchilaringizga shu Telegram akkauntidan yuboriladi. Telegram’da “Qurilmalar”dan chiqarib yuborilgan bo‘lsa — shu yerda qayta ulang."
+msgstr "Тесты отправляются вашим ученикам с этого аккаунта Telegram. Если вас отключили в «Устройствах» Telegram — переподключите здесь."
 
 #: templates/academy/teachers/telegram.html
 msgid "Testlar o‘quvchilaringizga sizning Telegram akkauntingizdan yuboriladi. Buni faqat bir marta qilasiz — keyingi kirishlarda so‘ralmaydi."
 msgstr "Тесты будут отправляться вашим ученикам с вашего аккаунта Telegram. Это делается один раз — при следующих входах не спрашивается."
 
 #: templates/academy/teachers/telegram.html
+msgid "Umumiy yuboruvchi akkaunt"
+msgstr "Общий аккаунт-отправитель"
+
+#: templates/academy/teachers/telegram.html
+msgid "Xabar yuborish uchun akkauntni QR-kod orqali ulang."
+msgstr "Чтобы отправлять сообщения, подключите аккаунт через QR-код."
+
+#: templates/academy/teachers/telegram.html
 msgid "Yangi QR-kod"
 msgstr "Новый QR-код"
+
+#: templates/academy/teachers/telegram.html
+msgid "Yangi QR-kod chiqadi. Hozirgi ulanish yangisi tayyor bo‘lgunicha ishlayveradi. Davom etasizmi?"
+msgstr "Появится новый QR-код. Текущее подключение будет работать, пока новое не будет готово. Продолжить?"
+
+#: templates/academy/teachers/telegram.html
+msgid "“Qurilmalar” ro‘yxatida bu ulanishni o‘chirmang — aks holda xabarlar yuborilmay qoladi va shu yerda qayta ulashga to‘g‘ri keladi."
+msgstr "Не удаляйте это подключение в списке «Устройства» — иначе сообщения перестанут отправляться и придётся переподключаться здесь."
 
 #: templates/academy/timetable.html
 msgid "%(n)s ta dars"

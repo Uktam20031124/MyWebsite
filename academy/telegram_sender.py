@@ -27,6 +27,27 @@ class TelegramError(Exception):
     """Foydalanuvchiga ko'rsatiladigan xato (o'zbekcha matn)."""
 
 
+class SessionRevoked(TelegramError):
+    """Sessiya Telegram tomonida bekor qilingan (Sozlamalar → Qurilmalar'dan chiqarilgan,
+    akkauntdan chiqilgan yoki muddati tugagan) — faqat QR orqali qayta ulash yordam beradi."""
+
+
+# Sessiyani butunlay yaroqsiz qiladigan Telegram xatolari (tarmoq xatolari emas).
+DEAD_SESSION_ERRORS = (
+    "AuthKeyUnregisteredError",
+    "AuthKeyInvalidError",
+    "AuthKeyDuplicatedError",
+    "SessionRevokedError",
+    "SessionExpiredError",
+    "UserDeactivatedError",
+    "UserDeactivatedBanError",
+)
+
+
+def is_dead_session(exc: Exception) -> bool:
+    return type(exc).__name__ in DEAD_SESSION_ERRORS
+
+
 @dataclass
 class Outgoing:
     key: object  # natijani qaytarish uchun (masalan, QuizAttempt.pk)
@@ -75,6 +96,7 @@ class Account:
     session: str
     expected_id: int
     teacher: bool = False
+    user_id: int | None = None  # o'qituvchi akkaunti — bekor qilinganda belgilash uchun
 
 
 def owner_account() -> Account:
@@ -106,17 +128,24 @@ def account_for(user) -> Account:
         return owner_account()
     account = user.teacher_account
     if not account.is_linked:
-        return Account("", 0, teacher=True)
+        return Account("", 0, teacher=True, user_id=user.pk)
     try:
         session = teacher_session_path(user.pk).read_text().strip()
     except FileNotFoundError:
         session = ""
-    return Account(session, account.telegram_id, teacher=True)
+    return Account(session, account.telegram_id, teacher=True, user_id=user.pk)
 
 
 def is_configured(account: Account | None = None) -> bool:
     account = account or owner_account()
     return bool(settings.TELEGRAM_API_ID and settings.TELEGRAM_API_HASH and account.session)
+
+
+def revoked_text(account: Account | None = None) -> str:
+    return gettext(
+        "Telegram sessiyasi bekor qilingan (Telegram → Sozlamalar → Qurilmalar'dan chiqarilgan bo‘lishi mumkin). "
+        "“Telegram” bo‘limida QR-kod orqali qayta ulang."
+    )
 
 
 def setup_hint(account: Account | None = None) -> str:
@@ -173,8 +202,14 @@ async def connected(client):
 async def check_account(client, account: Account | None = None) -> object:
     """Ulangan akkaunt aynan ruxsat etilgan akkauntmi — aks holda TelegramError."""
     expected = account.expected_id if account else sender_id()
-    if not await client.is_user_authorized():
-        raise TelegramError(_("Telegram sessiyasi eskirgan. ") + setup_hint(account))
+    try:
+        authorized = await client.is_user_authorized()
+    except Exception as exc:
+        if is_dead_session(exc):
+            raise SessionRevoked(revoked_text(account)) from exc
+        raise
+    if not authorized:
+        raise SessionRevoked(revoked_text(account))
     me = await client.get_me()
     if me.id != expected:
         raise TelegramError(
@@ -245,6 +280,8 @@ async def _send_all(client, items: list[Outgoing], delay: float, account: Accoun
                 stopped = f"Telegram cheklovi: {exc.seconds} soniyadan keyin qayta yuboring"
                 results.append(Result(item.key, False, stopped))
             except Exception as exc:  # noqa: BLE001 — har bir shogird uchun alohida natija
+                if is_dead_session(exc):
+                    raise SessionRevoked(revoked_text(account)) from exc
                 results.append(Result(item.key, False, _error_text(exc)))
                 if isinstance(exc, errors.PeerFloodError):
                     stopped = _error_text(exc)
@@ -348,14 +385,55 @@ def _run_on_self(action, client_factory=None, account: Account | None = None):
     async def run():
         async with connected(client_factory()) as client:
             await check_account(client, account)
-            return await action(client)
+            try:
+                return await action(client)
+            except Exception as exc:
+                if is_dead_session(exc):
+                    raise SessionRevoked(revoked_text(account)) from exc
+                raise
 
     try:
         return asyncio.run(run())
+    except SessionRevoked:
+        notify_revoked(account)
+        raise
     except TelegramError:
         raise
     except (OSError, ConnectionError) as exc:
         raise TelegramError(_("Telegram serveriga ulanib bo‘lmadi — internetni tekshiring.")) from exc
+
+
+def notify_revoked(account: Account | None) -> None:
+    """Bekor qilingan sessiyani bazada belgilaydi: o'qituvchi keyingi kirishda QR sahifasiga
+    yo'naltiriladi, bosh ustozga esa ogohlantirish chiqadi."""
+    from .teachers import mark_revoked
+
+    mark_revoked(account)
+
+
+def check_session(account: Account, client_factory=None):
+    """Sessiyani jonli tekshiradi: akkaunt (``me``) — ishlayapti; SessionRevoked — qayta ulash kerak;
+    boshqa TelegramError — sozlanmagan yoki tarmoq xatosi."""
+    if client_factory is None:
+        if not is_configured(account):
+            raise TelegramError(_("Telegram ulanmagan. ") + setup_hint(account))
+
+        def client_factory():
+            return make_client(account.session)
+
+    async def run():
+        async with connected(client_factory()) as client:
+            return await asyncio.wait_for(check_account(client, account), timeout=20)
+
+    try:
+        return asyncio.run(run())
+    except SessionRevoked:
+        notify_revoked(account)
+        raise
+    except TelegramError:
+        raise
+    except (OSError, ConnectionError, asyncio.TimeoutError) as exc:
+        raise TelegramError(_("Telegram serveriga ulanib bo‘lmadi — keyinroq qayta tekshiring.")) from exc
 
 
 def send_messages(
@@ -382,6 +460,9 @@ def send_messages(
 
     try:
         return asyncio.run(run())
+    except SessionRevoked:
+        notify_revoked(account)
+        raise
     except TelegramError:
         raise
     except (OSError, ConnectionError) as exc:

@@ -27,6 +27,9 @@
         {% csrf_token %}
         <button class="btn danger-ghost sm" type="submit" data-confirm="{% translate "Telegram uzilsinmi? O‘qituvchi keyingi kirishda QR-kod orqali qayta ulaydi." %}">{% icon "x" 14 %} {% translate "Telegramni uzish" %}</button>
       </form>
+    {% elif account.revoked_at %}
+      <p><span class="badge bad">{% translate "sessiya bekor qilingan" %}</span></p>
+      <p class="meta">{% blocktranslate with d=account.revoked_at|date:"d.m.Y H:i" trimmed %}{{ d }} da Telegram’dagi “Qurilmalar”dan chiqarilgan. O‘qituvchi keyingi kirishda QR-kod orqali qayta ulaydi.{% endblocktranslate %}</p>
     {% else %}
       <p><span class="badge warn">{% translate "ulanmagan" %}</span></p>
       <p class="meta">{% translate "O‘qituvchi birinchi kirishda Telegramini QR-kod orqali ulaydi." %}</p>

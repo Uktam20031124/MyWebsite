@@ -121,7 +121,11 @@ class TeacherAccessTests(TeacherTestsMixin, TestCase):
         account.telegram_id, account.linked_at = 555, timezone.now()
         account.save()
         self.assertRedirects(self.client.get(reverse("dashboard")), reverse("teacher_home"))
-        self.assertRedirects(self.client.get(reverse("teacher_telegram")), reverse("teacher_home"))
+        # Ulangan o'qituvchi "Telegram ulanishi" bo'limida holatni ko'radi (QR emas).
+        page = self.client.get(reverse("teacher_telegram"))
+        self.assertContains(page, "Telegram ulangan")
+        self.assertContains(page, "Qayta ulash")
+        self.assertNotContains(page, "data-tg-link")
 
     def test_teacher_sees_only_own_groups(self, start_link):
         teacher = self.make_teacher()

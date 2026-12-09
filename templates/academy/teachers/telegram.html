@@ -1,18 +1,53 @@
 {% extends "academy/base.html" %}
 {% load i18n static ui %}
-{% block title %}{% translate "Telegramni ulash" %}{% endblock %}
+{% block title %}{% translate "Telegram ulanishi" %}{% endblock %}
 {% block head_extra %}<script src="{% static 'js/teacher_link.js' %}" defer></script>{% endblock %}
-{% block kicker %}{% translate "Birinchi kirish · bir marta" %}{% endblock %}
-{% block heading %}{% translate "Telegramingizni ulang" %}{% endblock %}
-{% block subheading %}<p class="page-sub">{% translate "Testlar o‘quvchilaringizga sizning Telegram akkauntingizdan yuboriladi. Buni faqat bir marta qilasiz — keyingi kirishlarda so‘ralmaydi." %}</p>{% endblock %}
+{% block kicker %}{% if mode == "owner" %}{% translate "Umumiy yuboruvchi akkaunt" %}{% elif linked or account.revoked_at %}{% translate "Sizning akkauntingiz" %}{% else %}{% translate "Birinchi kirish · bir marta" %}{% endif %}{% endblock %}
+{% block heading %}{% if mode == "owner" or linked %}{% translate "Telegram ulanishi" %}{% elif account.revoked_at %}{% translate "Telegramni qayta ulang" %}{% else %}{% translate "Telegramingizni ulang" %}{% endif %}{% endblock %}
+{% block subheading %}<p class="page-sub">{% if mode == "teacher" and not linked and account.revoked_at %}{% blocktranslate with d=account.revoked_at|date:"d.m.Y H:i" trimmed %}{{ d }} da Telegram sessiyangiz bekor qilingan (Telegram’dagi “Qurilmalar”dan chiqarilgan). Testlar yuborilishi uchun QR-kod orqali qayta ulang — bu bir daqiqa oladi.{% endblocktranslate %}{% elif mode == "owner" %}{% translate "Bosh ustoz va xodimlar yuboradigan test havolalari, eslatmalar va zaxiralar shu akkauntdan ketadi." %}{% elif linked %}{% translate "Testlar o‘quvchilaringizga shu Telegram akkauntidan yuboriladi. Telegram’da “Qurilmalar”dan chiqarib yuborilgan bo‘lsa — shu yerda qayta ulang." %}{% else %}{% translate "Testlar o‘quvchilaringizga sizning Telegram akkauntingizdan yuboriladi. Buni faqat bir marta qilasiz — keyingi kirishlarda so‘ralmaydi." %}{% endif %}</p>{% endblock %}
 
 {% block content %}
-<div class="split tg-link" data-tg-link data-status-url="{% url 'teacher_telegram_status' %}" data-password-url="{% url 'teacher_telegram_password' %}">
+{% if mode == "owner" or linked %}
+  <section class="card pad tg-status {% if linked %}ok{% else %}bad{% endif %}" aria-labelledby="tg-status-h">
+    <span class="tg-status-icon" aria-hidden="true">{% if linked %}{% icon "check" 22 %}{% else %}{% icon "alert" 22 %}{% endif %}</span>
+    <div class="grow">
+      <h2 id="tg-status-h">
+        {% if linked %}{% translate "Telegram ulangan" %}
+        {% elif account.revoked_at %}{% translate "Sessiya bekor qilingan" %}
+        {% else %}{% translate "Telegram ulanmagan" %}{% endif %}
+      </h2>
+      <dl class="tg-facts">
+        {% if account.telegram_name or account.telegram_username %}
+          <div><dt>{% translate "Akkaunt" %}</dt><dd>{{ account.telegram_name|default:"—" }}{% if account.telegram_username %} · @{{ account.telegram_username }}{% endif %}</dd></div>
+        {% endif %}
+        <div><dt>{% translate "Telegram ID" %}</dt><dd class="tabular">{% if mode == "owner" %}{{ sender_id }}{% else %}{{ account.telegram_id|default:"—" }}{% endif %}</dd></div>
+        {% if account.linked_at %}<div><dt>{% translate "Ulangan" %}</dt><dd>{{ account.linked_at|date:"d.m.Y H:i" }}</dd></div>{% endif %}
+        {% if account.revoked_at and not linked %}<div><dt>{% translate "Bekor qilingan" %}</dt><dd>{{ account.revoked_at|date:"d.m.Y H:i" }}</dd></div>{% endif %}
+      </dl>
+      {% if not linked %}
+        <p class="meta">{% if account.revoked_at %}{% translate "Telegram’da “Sozlamalar → Qurilmalar”dan bu sessiya o‘chirilgan (yoki akkauntdan chiqilgan). Xabarlar yuborilmaydi — quyidagi tugma bilan QR-kod orqali qayta ulang." %}{% elif mode == "owner" and not api_ready %}{{ hint }}{% else %}{% translate "Xabar yuborish uchun akkauntni QR-kod orqali ulang." %}{% endif %}</p>
+      {% endif %}
+    </div>
+    <div class="tg-actions">
+      {% if linked %}
+        <form method="post" action="{{ urls.check }}">{% csrf_token %}<button class="btn soft" type="submit">{% icon "shield" 15 %} {% translate "Holatni tekshirish" %}</button></form>
+      {% endif %}
+      {% if not relinking %}
+        <form method="post" action="{{ urls.restart }}">{% csrf_token %}
+          <button class="btn {% if linked %}soft{% else %}primary{% endif %}" type="submit"{% if linked %} data-confirm="{% translate "Yangi QR-kod chiqadi. Hozirgi ulanish yangisi tayyor bo‘lgunicha ishlayveradi. Davom etasizmi?" %}"{% endif %}>{% icon "undo" 15 %} {% if linked %}{% translate "Qayta ulash" %}{% else %}{% translate "QR orqali ulash" %}{% endif %}</button>
+        </form>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}
+
+{% if relinking or mode == "teacher" and not linked %}
+<div class="split tg-link" data-tg-link data-status-url="{{ urls.status }}" data-password-url="{{ urls.password }}" data-next="{{ state.next }}">
   <section class="card pad tg-link-card">
-    <div class="tg-qr" data-tg-qr aria-live="polite">
+    <div class="tg-qr" data-tg-qr aria-live="polite" {% if state.status == "password" or state.status == "error" %}hidden{% endif %}>
       {% if state.qr %}{{ state.qr|safe }}{% else %}<span class="tg-qr-wait">{% translate "QR-kod tayyorlanmoqda…" %}</span>{% endif %}
     </div>
-    <p class="meta center" data-tg-hint>{% translate "QR-kod har 25 soniyada yangilanadi." %}</p>
+    <p class="meta center" data-tg-hint {% if state.status == "password" or state.status == "error" %}hidden{% endif %}>{% translate "QR-kod har 25 soniyada yangilanadi." %}</p>
 
     <form class="tg-password" data-tg-password {% if state.status != "password" %}hidden{% endif %}>
       {% csrf_token %}
@@ -24,7 +59,7 @@
     </form>
 
     <div class="callout warn" data-tg-error {% if not state.error %}hidden{% endif %}><div class="grow" data-tg-error-text>{{ state.error }}</div></div>
-    <form method="post" action="{% url 'teacher_telegram_restart' %}" data-tg-restart {% if state.status != "error" %}hidden{% endif %}>
+    <form method="post" action="{{ urls.restart }}" data-tg-restart {% if state.status != "error" %}hidden{% endif %}>
       {% csrf_token %}
       <button class="btn soft block" type="submit">{% icon "undo" 15 %} {% translate "Yangi QR-kod" %}</button>
     </form>
@@ -38,7 +73,12 @@
       <li>{% translate "Chapdagi QR-kodni skanerlang (telefon kamerasi emas — aynan Telegram ichidan)." %}</li>
       <li>{% translate "2 bosqichli parol so‘ralsa — shu sahifada kiriting." %}</li>
     </ol>
-    <p class="meta">{% translate "Akkauntingiz faqat sizning guruhlaringizga test havolalarini yuborish uchun ishlatiladi. Kirish kaliti serverda alohida, faqat tizim o‘qiy oladigan faylda saqlanadi." %}</p>
+    {% if mode == "owner" %}
+      <p class="callout"><span class="grow">{% blocktranslate with id=sender_id trimmed %}Faqat tizimning yuboruvchi akkaunti (ID {{ id }}) qabul qilinadi — boshqa akkaunt skanerlasa, ulanish darhol bekor qilinadi.{% endblocktranslate %}</span></p>
+    {% endif %}
+    <p class="meta">{% translate "“Qurilmalar” ro‘yxatida bu ulanishni o‘chirmang — aks holda xabarlar yuborilmay qoladi va shu yerda qayta ulashga to‘g‘ri keladi." %}</p>
+    <p class="meta">{% translate "Kirish kaliti serverda alohida, faqat tizim o‘qiy oladigan faylda saqlanadi." %}</p>
   </aside>
 </div>
+{% endif %}
 {% endblock %}

@@ -17,8 +17,9 @@ from django.views.decorators.http import require_POST
 
 from . import audit, qr, teachers
 from . import teacher_report as report
+from . import telegram_sender as tg
 from .forms import TeacherForm
-from .models import ActionLog, Group, QuizBatch, TeacherAccount, TeacherPayout
+from .models import ActionLog, Group, QuizBatch, SenderLink, TeacherAccount, TeacherPayout
 from .templatetags.ui import intspace
 from .views import csv_response
 
@@ -77,27 +78,70 @@ def teacher_home(request):
     )
 
 
-def _link_state(account: TeacherAccount) -> dict:
+def admin_required(view):
+    """Umumiy akkauntdan yuboradigan foydalanuvchilar (bosh ustoz va to'liq huquqli xodimlar)."""
+
+    @wraps(view)
+    @login_required
+    def wrapper(request, *args, **kwargs):
+        if teachers.is_teacher(request.user):
+            return redirect("teacher_telegram")
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
+def _link_state(account, next_url: str = "") -> dict:
     return {
         "status": account.link_status or "",
         "qr": str(qr.svg(account.link_url)) if account.link_status == account.Link.QR and account.link_url else "",
         "error": account.link_error,
-        "linked": account.is_linked,
-        "next": reverse("teacher_home"),
+        # Sahifa "ulandi" deb faqat jarayon yakunlanganda o'tadi (qayta ulashda eski ulanish ham "linked").
+        "linked": account.link_status == account.Link.DONE,
+        "next": next_url,
     }
+
+
+def _check(request, account: tg.Account, revoked_msg: str) -> None:
+    """Sessiyani jonli tekshirib, natijani xabar sifatida ko'rsatadi."""
+    try:
+        me = tg.check_session(account)
+    except tg.SessionRevoked:
+        messages.error(request, revoked_msg)
+    except tg.TelegramError as exc:
+        messages.warning(request, str(exc))
+    else:
+        name = " ".join(filter(None, [getattr(me, "first_name", ""), getattr(me, "last_name", "")]))
+        messages.success(request, _("Telegram ishlayapti: {name} — xabarlar shu akkauntdan yuboriladi.").format(
+            name=name or me.id))
+
+
+# --- O'qituvchi: o'z Telegrami ------------------------------------------------------------
 
 
 @never_cache
 @teacher_required
 def teacher_telegram(request):
-    """Birinchi kirish: Telegramni QR orqali ulash (ulangan bo'lsa — qayta so'ralmaydi)."""
+    """Telegram ulanishi: ulanmagan bo'lsa — QR; ulangan bo'lsa — holat, tekshirish va qayta ulash."""
     account = teachers.account_of(request.user)
-    if account.is_linked:
-        return redirect("teacher_home")
-    if account.link_status != account.Link.ERROR:
+    if not account.is_linked and account.link_status != account.Link.ERROR:
         teachers.start_link(account)
         account.refresh_from_db()
-    return render(request, "academy/teachers/telegram.html", {"account": account, "state": _link_state(account)})
+    relinking = account.is_linked and (teachers.link_running(account) or account.link_status == account.Link.ERROR)
+    next_url = reverse("teacher_telegram") if account.is_linked else reverse("teacher_home")
+    return render(request, "academy/teachers/telegram.html", {
+        "mode": "teacher",
+        "account": account,
+        "linked": account.is_linked,
+        "relinking": relinking,
+        "state": _link_state(account, next_url),
+        "urls": {
+            "status": reverse("teacher_telegram_status"),
+            "password": reverse("teacher_telegram_password"),
+            "restart": reverse("teacher_telegram_restart"),
+            "check": reverse("teacher_telegram_check"),
+        },
+    })
 
 
 @never_cache
@@ -108,7 +152,7 @@ def teacher_telegram_status(request):
     if not account.is_linked and stopped:
         teachers.start_link(account)  # jarayon to'xtagan (masalan, server qayta ishga tushgan) — qaytadan
         account.refresh_from_db()
-    return JsonResponse(_link_state(account))
+    return JsonResponse(_link_state(account, reverse("teacher_home")))  # sahifa o'z data-next'ini afzal ko'radi
 
 
 @never_cache
@@ -125,12 +169,85 @@ def teacher_telegram_password(request):
 @require_POST
 @teacher_required
 def teacher_telegram_restart(request):
+    """Yangi QR-kod: ulanmagan bo'lsa — qaytadan; ulangan bo'lsa — qayta ulash (eski sessiya yangisi
+    tayyor bo'lgandagina almashadi)."""
     account = teachers.account_of(request.user)
-    if not account.is_linked:
-        TeacherAccount.objects.filter(pk=account.pk).update(link_status=TeacherAccount.Link.NONE, link_error="")
-        account.refresh_from_db()
-        teachers.start_link(account)
+    TeacherAccount.objects.filter(pk=account.pk).update(link_status=TeacherAccount.Link.NONE, link_error="")
+    account.refresh_from_db()
+    teachers.start_link(account, force=account.is_linked)
     return redirect("teacher_telegram")
+
+
+@require_POST
+@teacher_required
+def teacher_telegram_check(request):
+    account = teachers.account_of(request.user)
+    if account.is_linked:
+        _check(request, tg.account_for(request.user),
+               _("Telegram sessiyangiz bekor qilingan — QR-kod orqali qayta ulang."))
+    return redirect("teacher_telegram")
+
+
+# --- Bosh ustoz: umumiy (yuboruvchi) Telegram akkaunti -----------------------------------
+
+
+@never_cache
+@admin_required
+def sender_telegram(request):
+    link = SenderLink.get()
+    linked = teachers.owner_linked(link)
+    return render(request, "academy/teachers/telegram.html", {
+        "mode": "owner",
+        "account": link,
+        "linked": linked,
+        "configured": tg.is_configured(),
+        "api_ready": bool(tg.settings.TELEGRAM_API_ID and tg.settings.TELEGRAM_API_HASH),
+        "hint": tg.setup_hint(),
+        "sender_id": tg.sender_id(),
+        "relinking": teachers.link_running(link) or link.link_status == link.Link.ERROR,
+        "state": _link_state(link, reverse("sender_telegram")),
+        "urls": {
+            "status": reverse("sender_telegram_status"),
+            "password": reverse("sender_telegram_password"),
+            "restart": reverse("sender_telegram_restart"),
+            "check": reverse("sender_telegram_check"),
+        },
+    })
+
+
+@never_cache
+@admin_required
+def sender_telegram_status(request):
+    return JsonResponse(_link_state(SenderLink.get(), reverse("sender_telegram")))
+
+
+@never_cache
+@require_POST
+@admin_required
+def sender_telegram_password(request):
+    link = SenderLink.get()
+    password = request.POST.get("password", "")
+    if link.link_status == link.Link.PASSWORD and password:
+        SenderLink.objects.filter(pk=link.pk).update(link_password=password[:255], link_error="")
+    return JsonResponse({"ok": True})
+
+
+@require_POST
+@admin_required
+def sender_telegram_restart(request):
+    if not (tg.settings.TELEGRAM_API_ID and tg.settings.TELEGRAM_API_HASH):
+        messages.error(request, tg.setup_hint())
+        return redirect("sender_telegram")
+    SenderLink.objects.filter(pk=SenderLink.get().pk).update(link_status=SenderLink.Link.NONE, link_error="")
+    teachers.start_link(SenderLink.get(), force=True)
+    return redirect("sender_telegram")
+
+
+@require_POST
+@admin_required
+def sender_telegram_check(request):
+    _check(request, tg.owner_account(), _("Umumiy Telegram sessiyasi bekor qilingan — QR-kod orqali qayta ulang."))
+    return redirect("sender_telegram")
 
 
 # --- Bosh ustoz: o'qituvchilarni boshqarish -----------------------------------------------

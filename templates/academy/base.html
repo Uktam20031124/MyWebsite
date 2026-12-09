@@ -148,6 +148,9 @@
         <span data-theme-icon="light">{% icon "moon" %}</span><span data-theme-icon="dark" hidden>{% icon "sun" %}</span>
         <span data-theme-label>{% translate "Tungi rejim" %}</span>
       </button>
+      <a class="side-btn" href="{% if is_teacher %}{% url 'teacher_telegram' %}{% else %}{% url 'sender_telegram' %}{% endif %}"{% if url_name == 'teacher_telegram' or url_name == 'sender_telegram' %} aria-current="page"{% endif %}>
+        {% icon "send" %} {% translate "Telegram ulanishi" %}{% if tg_alert %}<span class="count hot" title="{% translate "Sessiya bekor qilingan — qayta ulang" %}">!</span>{% endif %}
+      </a>
       {% if request.user.is_staff %}<a class="side-btn" href="{% url 'admin:index' %}" data-turbo="false">{% icon "shield" %} {% translate "Admin panel" %}</a>{% endif %}
       <form method="post" action="{% url 'logout' %}" data-turbo="false">
         {% csrf_token %}
@@ -171,6 +174,14 @@
         <span class="spacer"></span>
         {% block topbar_extra %}{% endblock %}
       </div>
+
+      {% if tg_alert and url_name != 'sender_telegram' %}
+        <div class="callout tg-alert" role="alert">
+          <span class="callout-icon" style="background: var(--bad-soft); color: var(--bad)">{% icon "alert" 18 %}</span>
+          <div class="grow"><strong>{% translate "Telegram sessiyasi bekor qilingan" %}</strong><span class="meta block">{% translate "Umumiy akkaunt Telegram’dagi “Qurilmalar”dan chiqarilgan — test havolalari va eslatmalar yuborilmayapti." %}</span></div>
+          <a class="btn primary sm" href="{% url 'sender_telegram' %}">{% translate "Qayta ulash" %}</a>
+        </div>
+      {% endif %}
 
       <header class="page-head">
         <div>
