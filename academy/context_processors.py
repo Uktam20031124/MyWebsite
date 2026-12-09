@@ -6,6 +6,7 @@ from .models import (
     Purchase,
     QuizAttempt,
     Registration,
+    SenderLink,
     Student,
     TestRequest,
     warning_attempts,
@@ -29,6 +30,8 @@ def nav_counts(request):
     student_path = "student__group__teacher"
     return {
         "is_teacher": teacher,
+        # Umumiy Telegram sessiyasi bekor qilingan (Qurilmalar'dan chiqarilgan) — bosh ustozga ogohlantirish.
+        "tg_alert": not teacher and SenderLink.objects.filter(pk=1, revoked_at__isnull=False).exists(),
         "teacher_sections": sections if teacher else set(),
         # "O'quv markazi" menyusidagi bo'limlar (Dars jadvali — o'qituvchi menyusida alohida).
         "teacher_center": sections - {"timetable", "group_create"} if teacher else set(),

@@ -43,6 +43,7 @@
         <p><span class="badge ok">{% translate "ulangan" %}</span> <strong>{{ account.telegram_name|default:account.telegram_id }}</strong>{% if account.telegram_username %} · @{{ account.telegram_username }}{% endif %}</p>
         <p class="meta">{% blocktranslate with d=account.linked_at|date:"d.m.Y" trimmed %}{{ d }} dan beri. Testlar shu akkauntdan yuboriladi.{% endblocktranslate %}</p>
       {% endif %}
+      <a class="btn soft sm" href="{% url 'teacher_telegram' %}">{% icon "shield" 14 %} {% translate "Tekshirish yoki qayta ulash" %}</a>
     </section>
   </aside>
 </div>

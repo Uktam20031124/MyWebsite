@@ -13,12 +13,13 @@
     var errBox = root.querySelector("[data-tg-error]");
     var errText = root.querySelector("[data-tg-error-text]");
     var restart = root.querySelector("[data-tg-restart]");
+    var hint = root.querySelector("[data-tg-hint]");
     var lastQr = qrBox.innerHTML;
     var timer = null;
 
     function render(s) {
       if (s.linked) {
-        window.location.href = s.next;
+        window.location.href = root.dataset.next || s.next;
         return true;
       }
       if (s.qr && s.qr !== lastQr) {
@@ -26,6 +27,7 @@
         lastQr = s.qr;
       }
       qrBox.hidden = s.status === "password" || s.status === "error";
+      if (hint) hint.hidden = qrBox.hidden;
       passForm.hidden = s.status !== "password";
       errBox.hidden = !s.error;
       errText.textContent = s.error || "";

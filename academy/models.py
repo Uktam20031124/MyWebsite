@@ -1758,6 +1758,8 @@ class TeacherAccount(models.Model):
     telegram_name = models.CharField(_("Telegram nomi"), max_length=120, blank=True)
     telegram_username = models.CharField(_("Telegram username"), max_length=64, blank=True)
     linked_at = models.DateTimeField(_("Telegram ulangan"), null=True, blank=True)
+    # Sessiya Telegram tomonida bekor qilingan payt ("Qurilmalar"dan chiqarilgan) — qayta ulaguncha.
+    revoked_at = models.DateTimeField(_("Telegram sessiyasi bekor qilingan"), null=True, blank=True)
     # QR orqali ulash jarayoni (fon oqimi yozadi, sahifa har 2 soniyada o'qiydi).
     link_status = models.CharField(max_length=12, choices=Link.choices, default=Link.NONE, blank=True)
     link_url = models.CharField(max_length=255, blank=True)
@@ -1783,6 +1785,35 @@ class TeacherAccount(models.Model):
     @property
     def is_linked(self) -> bool:
         return bool(self.linked_at and self.telegram_id)
+
+
+class SenderLink(models.Model):
+    """Bosh ustoz (admin) yuboradigan umumiy Telegram akkaunti (``TELEGRAM_SENDER_ID``): QR orqali
+    qayta ulash holati. Yagona yozuv (pk=1). Sessiyaning o'zi — ``TELEGRAM_SESSION_FILE`` faylida."""
+
+    Link = TeacherAccount.Link
+
+    telegram_id = models.BigIntegerField(_("Telegram ID"), null=True, blank=True)
+    telegram_name = models.CharField(_("Telegram nomi"), max_length=120, blank=True)
+    telegram_username = models.CharField(_("Telegram username"), max_length=64, blank=True)
+    linked_at = models.DateTimeField(_("Telegram ulangan"), null=True, blank=True)
+    revoked_at = models.DateTimeField(_("Telegram sessiyasi bekor qilingan"), null=True, blank=True)
+    link_status = models.CharField(max_length=12, choices=Link.choices, default=Link.NONE, blank=True)
+    link_url = models.CharField(max_length=255, blank=True)
+    link_error = models.CharField(max_length=255, blank=True)
+    link_updated_at = models.DateTimeField(null=True, blank=True)
+    link_password = models.CharField(max_length=255, blank=True)
+
+    class Meta:
+        verbose_name = _("Umumiy Telegram akkaunti")
+        verbose_name_plural = _("Umumiy Telegram akkaunti")
+
+    def __str__(self) -> str:
+        return self.telegram_name or str(self.telegram_id or "—")
+
+    @classmethod
+    def get(cls) -> "SenderLink":
+        return cls.objects.get_or_create(pk=1)[0]
 
 
 class TeacherPayout(models.Model):
